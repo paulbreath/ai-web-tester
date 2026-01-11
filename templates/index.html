@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI网页产品测试工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🤖 AI网页产品测试工具</h1>
+                <p class="subtitle">智能分析 · 自动化测试 · 详细报告</p>
+            </div>
+        </header>
+
+        <!-- 主要内容区 -->
+        <main class="main-content">
+            <!-- 测试表单 -->
+            <section class="test-form-section">
+                <div class="card">
+                    <h2>开始测试</h2>
+                    <form id="testForm">
+                        <div class="form-group">
+                            <label for="urlInput">
+                                <strong>测试URL</strong>
+                                <span class="hint">输入要测试的网页地址</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="urlInput" 
+                                name="url" 
+                                placeholder="https://example.com" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label><strong>测试场景</strong></label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="scenario" value="loading" checked>
+                                    <span>加载性能</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="scenario" value="functionality" checked>
+                                    <span>功能测试</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="scenario" value="usability" checked>
+                                    <span>可用性</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="scenario" value="performance" checked>
+                                    <span>性能</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="scenario" value="accessibility" checked>
+                                    <span>无障碍访问</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="scenario" value="security" checked>
+                                    <span>安全性</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="startTestBtn">
+                                <span class="btn-text">开始测试</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="batchTestBtn">
+                                批量测试
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- 加载状态 -->
+                    <div id="loadingState" class="loading-state" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>正在测试中，请稍候...</p>
+                        <p class="loading-detail">AI正在分析网页内容</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 测试结果 -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <div class="card">
+                    <div class="results-header">
+                        <h2>测试报告</h2>
+                        <div class="results-actions">
+                            <button class="btn btn-small" id="exportJsonBtn">导出JSON</button>
+                            <button class="btn btn-small" id="shareBtn">分享报告</button>
+                        </div>
+                    </div>
+
+                    <!-- 页面信息 -->
+                    <div id="pageInfo" class="page-info"></div>
+
+                    <!-- AI分析 -->
+                    <div id="aiAnalysis" class="ai-analysis"></div>
+
+                    <!-- 测试结果表格 -->
+                    <div id="testResults" class="test-results"></div>
+
+                    <!-- Bug列表 -->
+                    <div id="bugList" class="bug-list"></div>
+                </div>
+            </section>
+
+            <!-- 批量测试模态框 -->
+            <div id="batchModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>批量测试</h3>
+                        <button class="modal-close" id="closeBatchModal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p>每行输入一个URL（最多10个）：</p>
+                        <textarea 
+                            id="batchUrls" 
+                            rows="10" 
+                            placeholder="https://example1.com&#10;https://example2.com&#10;https://example3.com"
+                        ></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" id="cancelBatchBtn">取消</button>
+                        <button class="btn btn-primary" id="submitBatchBtn">开始批量测试</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>由 Manus AI 生成 · 2026</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
